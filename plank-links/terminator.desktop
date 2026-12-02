@@ -1,8 +1,8 @@
 [Desktop Entry]
 Name=Terminator
 Comment=Multiple terminals in one window
-TryExec=terminator
-Exec=terminator
+TryExec=kitty
+Exec=kitty
 Icon=/home/ronnas/develop/personal/dotfiles/icons/terminal.png
 Type=Application
 Categories=GNOME;GTK;Utility;TerminalEmulator;System;
@@ -12,6 +12,6 @@ X-Ayatana-Desktop-Shortcuts=NewWindow;
 Keywords=terminal;shell;prompt;command;commandline;
 [NewWindow Shortcut Group]
 Name=Open a New Window
-Exec=terminator
+Exec=kitty
 TargetEnvironment=Unity
 
