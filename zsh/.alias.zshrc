@@ -113,7 +113,7 @@ alias tmls="tmux ls"       # List all tmux sessions
 alias tmd="tmux detach"    # Detach from current tmux session
 alias tmks="tmux kill-server" # Kill all tmux sessions
 alias cpwd="pwd | xclip -selection clipboard" # Copy current working directory to clipboard
-alias xpwd="terminator --working-directory=$(pwd) -e /bin/zsh &>/dev/null &;disown %1" # Open Terminator terminal in current directory
+alias xpwd="kitty --working-directory=$(pwd) -e /bin/zsh &>/dev/null &;disown %1" # Open Terminator terminal in current directory
 alias agdi="ag --path-to-ignore .dockerignore --files-with-matches" # Search for matches ignoring .dockerignore
 alias aggi="ag --path-to-ignore .gitignore --files-with-matches" # Search for matches ignoring .gitignore
 alias kubectl="minikube kubectl --" # Use minikube's kubectl command

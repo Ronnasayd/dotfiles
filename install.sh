@@ -13,6 +13,7 @@ mv ~/.p10k.zsh /tmp/.backup
 mv ~/.tmux.conf /tmp/.backup
 mv ~/.conkyrc /tmp/.backup
 mv ~/.config/terminator/config /tmp/.backup
+mv ~/.config/kitty/kitty.conf /tmp/.backup
 mv ~/.vim/coc-settings.json /tmp/.backup
 mv ~/.coc.vim /tmp/.backup
 mv ~/.config/conky/MyMimosa /tmp/.backup
@@ -36,6 +37,8 @@ ln -sf  $(pwd)/p10k/.p10k.zsh ~/.p10k.zsh
 ln -sf  $(pwd)/tmux/.tmux.conf ~/.tmux.conf
 ln -sf  $(pwd)/conky/.conkyrc ~/.conkyrc
 ln -sf  $(pwd)/terminator/config ~/.config/terminator/config
+mkdir -p ~/.config/kitty && ln -sf  $(pwd)/kitty/kitty.conf ~/.config/kitty/kitty.conf
+gsettings set org.cinnamon.desktop.default-applications.terminal exec 'kitty'
 ln -sf  $(pwd)/vim/.vimrc ~/.vimrc
 ln -sf  $(pwd)/vim/.vimrc ~/.config/nvim/init.vim
 ln -sf  $(pwd)/vim/vimrc ~/vimrc
