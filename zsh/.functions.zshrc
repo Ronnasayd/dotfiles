@@ -1013,3 +1013,8 @@ open-in-obsidian() {
     [[ -L "$link" ]] && rm -f -- "$link"
   }
 }
+
+# Open an interactive shell in a running Docker container: dsh <container> [shell]
+docker-shell() {
+  docker exec -it "$1" "${2:-sh}"
+}

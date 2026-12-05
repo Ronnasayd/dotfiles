@@ -11,29 +11,29 @@ alias orj="open-remote-Jira" # (Fn) Open remote Jira task by branch (~/.function
 alias dcb="docker-compose-build" # (Fn) Build Docker containers using a specified Docker Compose file: dcb <docker_compose_file> (~/.functions.zshrc)
 alias dcu="docker-compose-up" # (Fn) Start Docker containers using a specified Docker Compose file: dcu <docker_compose_file> (~/.functions.zshrc)
 alias dcd="docker-compose-down" # (Fn) Down Docker containers using a specified Docker Compose file: dcd <docker_compose_file> (~/.functions.zshrc)
-alias ra="rename-all" # (Fn) Rename all files and directories matching a given name: renameall <old_name> <new_name> (~/.functions.zshrc)
-alias gspb="git-search-pattern-in-branches" # (Fn) Search for a pattern in all branches of a Git repository: gsib <pattern> (~/.functions.zshrc)
+alias ra="rename-all" # (Fn) Rename all files and directories matching a given name: ra <old_name> <new_name> (~/.functions.zshrc)
+alias gspb="git-search-pattern-in-branches" # (Fn) Search for a pattern in all branches of a Git repository: gspb <pattern> (~/.functions.zshrc)
 alias lcwd="list-code-workspaces-by-date" # (Fn) List workspaces with their last modified dates (~/.functions.zshrc)
-alias ldd="list-directories-by-date" # (Fn) List directories sorted by their last modified date: ldbd <pattern> <path> (~/.functions.zshrc)
-alias mf="make-file" # (Fn) Create a file and its parent directories if they do not exist: mkfile <file_path> (~/.functions.zshrc)
-alias ft="find-text" # (Fn) Search for text in files and display matching lines with context: ftext <search_text> <?directory> (~/.functions.zshrc)
-alias fdr="find-directory" # (Fn) Find directories by name and display their last modified dates: fdirr <directory_name> (~/.functions.zshrc)
+alias lsdd="list-directories-by-date" # (Fn) List directories sorted by their last modified date: lsdd <pattern> <path> (~/.functions.zshrc)
+alias mf="make-file" # (Fn) Create a file and its parent directories if they do not exist: mf <file_path> (~/.functions.zshrc)
+alias ft="find-text" # (Fn) Search for text in files and display matching lines with context: ft <search_text> <?directory> (~/.functions.zshrc)
+alias fdr="find-directory" # (Fn) Find directories by name and display their last modified dates: fdr <directory_name> (~/.functions.zshrc)
 alias v2f="video2frames" # (Fn) Convert a video file into a series of PNG images: v2f <video_path> (~/.functions.zshrc)
 alias f2v="frames2video" # (Fn) Create a video file from a series of PNG images: f2v <output_video_filename> <frames_per_second> (~/.functions.zshrc)
-alias cv="cut-video" # (Fn) Cut a segment from a video file using ffmpeg: cutvideo <input_filename> <start_time> <duration> <output_filename> (~/.functions.zshrc)
+alias cv="cut-video" # (Fn) Cut a segment from a video file using ffmpeg: cv <input_filename> <start_time> <duration> <output_filename> (~/.functions.zshrc)
 alias gfps="get-fps" # (Fn) Calculate and round the average frame rate of a video file: gfps <video_file> (~/.functions.zshrc)
 alias m3ud="m3u-download" # (Fn) Download a video stream from an .m3u8 playlist file using ffmpeg: m3ud <m3u8_url> <output_filename> (~/.functions.zshrc)
-alias frepl="fn-replace" # (Fn) replace a part of a string with a new string: cutvideo <string> <substring> <new_substring> (~/.functions.zshrc)
+alias frepl="fn-replace" # (Fn) replace a part of a string with a new string: frepl <string> <substring> <new_substring> (~/.functions.zshrc)
 alias cd="z" # (Fn) Use z of zoxide to navigate to directories more easily (~/.functions.zshrc)
 alias sljd="jump-to-original-dir" # (Fn) Jump to original directory of a symbolic link (~/.functions.zshrc)
 # alias cgc="copilot-generate-commit" # (Fn) Generate a git commit message using GitHub Copilot based on the staged changes (~/.functions.zshrc)
 alias sc="strip_colors" # (Fn) Remove color codes from text (~/.functions.zshrc)
-alias xc="extract_columns" # (Fn) Extract columns from piped input: extc <column_numbers> (~/.functions.zshrc)
-alias aad="aria-download" # (Fn) Download a file using aria2c with optimized settings: adown <file_url> <output_filename> (~/.functions.zshrc)
-alias lv="loop-video" # (Fn) Loop a video file indefinitely using ffmpeg: loopvideo <input_video> <output_video> (~/.functions.zshrc)
-alias ghg="ghget" # (Fn) Download a directory from a GitHub repository. Usage: ghget <github-url> [output-dir] (~/.functions.zshrc)
-alias gdfc="git_diff_code" # (Fn) Open the diff of hash commit in VS Code: git-diff-code <commit_hash> (~/.functions.zshrc)
-alias ha='help_alias' # (Fn) Search for specific aliases in all zshrc files: helpalias <alias_name> (~/.functions.zshrc)
+alias xc="extract_columns" # (Fn) Extract columns from piped input: xc <column_numbers> (~/.functions.zshrc)
+alias aad="aria-download" # (Fn) Download a file using aria2c with optimized settings: aad <file_url> <output_filename> (~/.functions.zshrc)
+alias lv="loop-video" # (Fn) Loop a video file indefinitely using ffmpeg: lv <input_video> <output_video> (~/.functions.zshrc)
+alias ghg="ghget" # (Fn) Download a directory from a GitHub repository. Usage: ghg <github-url> [output-dir] (~/.functions.zshrc)
+alias gdfc="git_diff_code" # (Fn) Open the diff of hash commit in VS Code: gdfc <commit_hash> (~/.functions.zshrc)
+alias ha='help_alias' # (Fn) Search for specific aliases in all zshrc files: ha <alias_name> (~/.functions.zshrc)
 alias ordd="open-redroid" # (Fn) opens redroid
 alias oio="open-in-obsidian" # (Fn) opens obsidian with the current directory as vault
 
@@ -49,7 +49,7 @@ alias gp="git push" # Push local changes to the remote repository
 alias gc="git commit" # Record changes to the repository
 alias gcm="git commit -m" # Commit with a message
 alias gcmnv="git commit --no-verify -m" # Commit with a message
-alias gb="git branch --sort =-committerdate" # List branches sorted by last commit date
+alias gb="git branch --sort=-committerdate" # List branches sorted by last commit date
 alias gt="git checkout" # Switch branches or restore working tree files
 alias gtb="git checkout -b" # Create a new branch and switch to it
 alias ga="git add" # Add file contents to the index (staging area)
@@ -140,7 +140,7 @@ alias ffont='fc-list | grep -i' # Find font location by name
 alias lfont='fc-list' # List all installed fonts
 alias sconky='~/.config/conky/MyMimosa/start.sh' # Start Conky configuration script
 alias cswap='sudo swapoff -a; sudo swapon -a' # Turn off and then turn on swap space
-alias limit='ulimit -Sv' # Set memory limit for processes
+alias memlim='ulimit -Sv' # Set memory limit for processes
 alias fdd='fdfind -t d' # Find directories using fd command
 alias fdf='fdfind -t f' # Find files using fd command
 alias fd='fdfind' # Find files/directories using fd command
@@ -154,18 +154,17 @@ alias echc='pactl load-module module-echo-cancel' # Load PulseAudio module for e
 alias mkdir='mkdir -p' # Create directory, including parent directories if necessary
 alias ccat='ccat' # Syntax-highlighted cat command
 alias sdtf='sudo touch /forcefsck' # Force file system check on next boot
-alias gcri="google-chrome --incognito" # Open chrome in incognito mode
+alias chri="google-chrome --incognito" # Open chrome in incognito mode
 alias ska=" showkey -a" # Show pressed characters in terminal. Press Ctrl+D to stop
 alias rm="trash" # Use trash to prevent permanent exclusion
 alias rmrf="rm -rf" # Remove files and directories recursively
 alias las="la -S" # List files by size
 alias hsf="history | fzf" # Search history with fzf
 alias psf="printenv | fzf" # Search printenv with fzf
-alias pilb="pip-install-break" # Install Python packages using pip3 with system package break handling: pifi <package_names>
+alias pilb="pip-install-break" # Install Python packages using pip3 with system package break handling: pilb <package_names>
 alias cwe="copy-with-exclusion" # Copies files from a source directory to a destination directory while excluding specified directories from the copy process: cwe <source_dir> <dest_dir> <exclude_dirs>
 alias pc="print-colors" # Display a list of ANSI colors with their corresponding codes.
-alias rc="remove-colors" # Remove color codes from text.
-alias clgs="colorize-logs" # Colorize log messages based on a specified delimiter: clogs <delimiter>
+alias clgs="colorize-logs" # Colorize log messages based on a specified delimiter: clgs <delimiter>
 alias blgs="bat --paging=never -l log" # Colorize log messages with bat
 alias pxc="google-chrome -proxy-server=http://127.0.0.1:8888 --ignore-certificate-errors --disable-web-security --user-data-dir=~/proxy-chrome-data-dir" # Start Google Chrome with a proxy server and some insecure options
 alias igc="google-chrome --ignore-certificate-errors --disable-web-security --user-data-dir=~/proxy-chrome-data-dir" # Start Google Chrome with some insecure options
@@ -196,7 +195,7 @@ alias pscpu="~/.local/bin/pscpu" # Display processes sorted by CPU usage
 alias cmtai="~/.local/bin/commitai" # Generate a git commit message using AI based on the changes
 alias cpw="~/.local/bin/create_python_wrapper" # Create a Python script wrapper with shebang and executable permissions
 alias coll="~/bin/copilot_ollama" # Up a ollama server based on GitHub Copilot model
-alias tm="ASDF_NODEJS_VERSION=23.11.1 TASKMASTER_SKIP_AUTO_UPDATE=1 npx task-master-ai" # using correct node version for task-master
+alias tskm="ASDF_NODEJS_VERSION=23.11.1 TASKMASTER_SKIP_AUTO_UPDATE=1 npx task-master-ai" # using correct node version for task-master
 alias fdpkgl="dpkg --list | extract_columns 2 3 | fzf" # Search installed dpkg packages with fzf
 alias smif="LANG=C inxi -Fxxxrzc0 --usb" # show some system info
 alias fapf="ls /usr/share/applications | fzf | xargs -I{} echo \"/usr/share/aplications/{}\"" # find application desktop file with fzf
@@ -220,9 +219,53 @@ alias gcri="git-crypt init"
 alias uvv="uv venv"
 alias uvs="uv sync"
 alias uvpsr="uv pip sync requirements.txt"
-alias gm="ASDF_NODEJS_VERSION=23.11.1 asdf exec gemini --model auto" # using correct node version for gemini
+alias gmn="ASDF_NODEJS_VERSION=23.11.1 asdf exec gemini --model auto" # using correct node version for gemini
 alias gmp="ASDF_NODEJS_VERSION=23.11.1 asdf exec gemini --model gemini-3-pro-preview" # using correct node version for gemini
 alias gmp2="ASDF_NODEJS_VERSION=23.11.1 asdf exec gemini --model gemini-2.5-pro" # using correct node version for gemini
 alias gmf="ASDF_NODEJS_VERSION=23.11.1 asdf exec gemini --model gemini-3-flash-preview" # using correct node version for gemini
 alias dspf="sudo docker system prune -a --volumes --force"
 alias rmcch='rm -rf */Cache */Code Cache */GPUCache */CacheStorage */DawnGraphiteCache */DawnWebGPUCache */AutofillAiModelCache \ShaderCache GrShaderCache GPUPersistentCache GraphiteDawnCache'
+
+# Global aliases (expand anywhere in the command line). Usage: docker ps G nginx | curl -s api J
+alias -g G='| grep -i' # Pipe output to case-insensitive grep
+alias -g L='| less -R' # Pipe output to less, keeping colors
+alias -g J='| jq .' # Pipe output to jq pretty print
+alias -g C='| xclip -selection clipboard' # Pipe output to clipboard
+alias -g NE='2>/dev/null' # Discard stderr
+
+# Suffix aliases (open file by typing its name)
+alias -s {json,yml,yaml,md,ts,py,go,js,html,css,txt,md}=code # Open these file types in VS Code
+alias -s log='bat --paging=never -l log' # Show log files with bat
+
+# gh
+alias ghpr="gh pr create --fill" # Create a pull request using commit info
+alias ghpv="gh pr view --web" # Open current pull request in browser
+alias ghpc="gh pr checkout" # Check out a pull request locally
+alias ghpl="gh pr list" # List pull requests
+alias ghrw="gh run watch" # Watch a GitHub Actions run
+alias ghrv="gh repo view --web" # Open repository in browser
+
+# uv / pnpm
+alias uvr="uv run" # Run a command in the uv environment
+alias uva="uv add" # Add a dependency with uv
+alias uvad="uv add --dev" # Add a development dependency with uv
+alias uvt="uv run pytest" # Run tests with pytest through uv
+alias pn="pnpm" # Alias for pnpm
+alias pnr="pnpm run" # Run a package.json script with pnpm
+alias pnd="pnpm dev" # Run development server with pnpm
+alias pna="pnpm add" # Add a package with pnpm
+
+# rg / kubectl
+alias rgi="rg -i" # Case-insensitive ripgrep search
+alias rgf="rg --files | rg" # Search file names with ripgrep: rgf <pattern>
+alias k="kubectl" # Alias for kubectl (resolves to minikube kubectl alias)
+alias kgp="kubectl get pods" # List Kubernetes pods
+alias klf="kubectl logs -f" # Follow Kubernetes pod logs
+
+# git / docker / system
+alias gundo="git reset --soft HEAD~1" # Undo last commit, keep changes staged
+alias glast="git log -1 --stat" # Show last commit with changed files
+alias gbcp="git branch --show-current | xclip -selection clipboard" # Copy current branch name to clipboard
+alias dlf="docker container logs -f" # Follow Docker container logs
+alias dsh="docker-shell" # (Fn) Open a shell in a running container: dsh <container> [shell] (~/.functions.zshrc)
+alias path='echo $PATH | tr ":" "\n"' # List PATH entries one per line
