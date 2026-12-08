@@ -234,7 +234,7 @@ alias -g C='| xclip -selection clipboard' # Pipe output to clipboard
 alias -g NE='2>/dev/null' # Discard stderr
 
 # Suffix aliases (open file by typing its name)
-alias -s {json,yml,yaml,md,ts,py,go,js,html,css,txt,md}=code # Open these file types in VS Code
+alias -s {json,yml,yaml,md,ts,go,html,css,txt,md}=code # Open these file types in VS Code
 alias -s log='bat --paging=never -l log' # Show log files with bat
 
 # gh

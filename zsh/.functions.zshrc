@@ -926,7 +926,13 @@ preclaude() {
     fi
   done
 }
-postclaude(){}
+postclaude() {
+  # why: ccd sessions live in a throwaway /tmp copy; save the refreshed token back before it is lost.
+  # why: calls the script, not the casv alias, because the alias may be sourced after this file.
+  if [[ "$CLAUDE_CONFIG_DIR" == /tmp/.claude-* && -n "$CLAUDE_CONFIG_DIR_ORIG" ]]; then
+    bash "$AI_PROJECT_ROOT_DIR/scripts/claude.accounts.sh" save "$CLAUDE_CONFIG_DIR_ORIG"
+  fi
+}
 
 hookify claude
 
