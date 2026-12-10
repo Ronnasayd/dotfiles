@@ -21,10 +21,17 @@ on_enter_directory() {
     export GOPRIVATE=$Q_GOPRIVATE
   fi
   if git -C "$1" rev-parse --git-dir &>/dev/null; then
-    local gh_user
+    local gh_user git_email atl_site
     gh_user=$(git -C "$1" config user.name)
     if [[ -n "$gh_user" ]]; then
       gh auth switch --user "$gh_user" &>/dev/null
+    fi
+    git_email=$(git -C "$1" config user.email)
+    # why: optional per-repo key disambiguates when one email has several Atlassian sites
+    atl_site=$(git -C "$1" config atlassian.site)
+    if [[ -n "$git_email" ]] && (( $+commands[acli] )); then
+      # why: acli takes ~1.6s per call; background keeps cd instant
+      (acli auth switch --email "$git_email" ${atl_site:+--site "$atl_site"} </dev/null &>/dev/null &)
     fi
   fi
 }
@@ -904,6 +911,9 @@ hookify() {
 # when launched outside VS Code's integrated terminal (tmux, ssh, another
 # terminal).
 preclaude() {
+  # why: before the SSE early return, so aipp sync runs even inside VS Code.
+  [[ -d .claude ]] && command -v aipp >/dev/null 2>&1 && aipp --claude >/dev/null 2>&1
+
   [[ -n "$CLAUDE_CODE_SSE_PORT" ]] && return 0
 
   local pid envfile line
