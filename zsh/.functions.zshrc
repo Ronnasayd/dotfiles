@@ -20,21 +20,35 @@ on_enter_directory() {
   if [[ "$CURRENT_DIR" == "$Q_SPECIFIC_DIR"* ]] || [[ "$CURRENT_DIR" == "$Q_DIR"* ]]; then
     export GOPRIVATE=$Q_GOPRIVATE
   fi
-  if git -C "$1" rev-parse --git-dir &>/dev/null; then
-    local gh_user git_email atl_site
-    gh_user=$(git -C "$1" config user.name)
-    if [[ -n "$gh_user" ]]; then
-      gh auth switch --user "$gh_user" &>/dev/null
-    fi
-    git_email=$(git -C "$1" config user.email)
-    # why: optional per-repo key disambiguates when one email has several Atlassian sites
-    atl_site=$(git -C "$1" config atlassian.site)
-    if [[ -n "$git_email" ]] && (( $+commands[acli] )); then
-      # why: acli takes ~1.6s per call; background keeps cd instant
-      (acli auth switch --email "$git_email" ${atl_site:+--site "$atl_site"} </dev/null &>/dev/null &)
-    fi
-  fi
 }
+
+# why: switch account right before gh/acli runs, only when the active one differs
+# from the repo git identity; cd stays instant and other shells' switches are respected
+_git_account_sync() {
+  git rev-parse --git-dir &>/dev/null || return 0
+  local want
+  case $1 in
+  gh)
+    want=$(git config user.name)
+    [[ -z $want || $want == $(command gh config get -h github.com user 2>/dev/null) ]] ||
+      command gh auth switch --user "$want" &>/dev/null
+    ;;
+  acli)
+    local site st
+    want=$(git config user.email)
+    [[ -n $want ]] || return 0
+    # why: optional per-repo key disambiguates when one email has several Atlassian sites
+    site=$(git config atlassian.site)
+    # why: status (~0.8s) is cheaper than an unconditional switch (~1.6s)
+    st=$(command acli auth status 2>/dev/null)
+    [[ $st == *"Email: $want"* && (-z $site || $st == *"Site: $site"*) ]] ||
+      command acli auth switch --email "$want" ${site:+--site=$site} </dev/null &>/dev/null
+    ;;
+  esac
+}
+# invariant: `auth` subcommands skip the sync so manual login/switch is never overridden
+gh() { [[ $1 == auth ]] || _git_account_sync gh; command gh "$@"; }
+acli() { [[ $1 == auth ]] || _git_account_sync acli; command acli "$@"; }
 
 function recursively_on_enter_directory() {
   local RPATH
