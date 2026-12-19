@@ -5,6 +5,8 @@ M.window_height_ref = 1080
 M.interface = 'wlp63s0'
 M.font_base = 'JetBrains Mono'
 M.font_mono = 'FiraCode Nerd Font'
+-- Neon glow on rings, ring icons and frame borders (true = on, false = off)
+M.neon = false
 
 M.colors = {
   default = 'ececec',

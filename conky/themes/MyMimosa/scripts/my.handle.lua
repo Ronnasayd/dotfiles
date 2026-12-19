@@ -3,7 +3,11 @@
 package.path = package.path .. ';' .. os.getenv('HOME') .. '/.config/conky/MyMimosa/scripts/?.lua'
 local cfg = require('config')
 
-window_width = math.floor(100 / 125 * cfg.window_width_ref)
+-- why: conky scales ${image} position and size by the display DPI factor (125%), cairo does not
+image_scale = 125 / 100
+-- hazard: calibration knob, measured from a screenshot; ${image} lands this many px right/down of cairo's origin
+image_origin = 5
+window_width = math.floor(cfg.window_width_ref / image_scale)
 window_height = cfg.window_height_ref
 
 bg_main_padding_x = math.floor(window_width * 0.01)
@@ -179,6 +183,90 @@ function rgb_to_r_g_b(colour, alpha)
   return ((colour / 0x10000) % 0x100) / 255., ((colour / 0x100) % 0x100) / 255., (colour % 0x100) / 255., alpha
 end
 
+-- {extra line width, alpha factor}, outermost first
+neon_layers = { { 12, 0.05 }, { 8, 0.10 }, { 4, 0.25 } }
+
+-- invariant: keeps the current path, so the caller still strokes or fills it afterwards
+function neon_glow(cr, r, g, b, a, width)
+  for _, layer in ipairs(neon_layers) do
+    cairo_set_source_rgba(cr, r, g, b, a * layer[2])
+    cairo_set_line_width(cr, width + layer[1])
+    cairo_stroke_preserve(cr)
+  end
+end
+
+-- invariant: consumes the current path (glow + gradient body, then clears it)
+function neon_tube(cr, r, g, b, a, width)
+  neon_glow(cr, r, g, b, a, width)
+  -- why: classic neon = white core fading into a coloured edge; many narrowing strokes,
+  -- each a bit whiter, give a gradient across the width with no visible step
+  local steps, core_w = 12, width * 0.2
+  for i = 0, steps do
+    local s = i / steps
+    local m = s * s
+    cairo_set_source_rgba(cr, r + (1 - r) * m, g + (1 - g) * m, b + (1 - b) * m, a)
+    cairo_set_line_width(cr, width - (width - core_w) * s)
+    cairo_stroke_preserve(cr)
+  end
+  cairo_new_path(cr)
+end
+
+function rounded_rect(cr, x, y, w, h, rad)
+  cairo_new_sub_path(cr)
+  cairo_arc(cr, x + w - rad, y + rad, rad, -math.pi / 2, 0)
+  cairo_arc(cr, x + w - rad, y + h - rad, rad, 0, math.pi / 2)
+  cairo_arc(cr, x + rad, y + h - rad, rad, math.pi / 2, math.pi)
+  cairo_arc(cr, x + rad, y + rad, rad, math.pi, 3 * math.pi / 2)
+  cairo_close_path(cr)
+end
+
+-- why: frame PNGs (res/dark5/*.png, the alpha masks used by python/background-blur.py) have a
+-- transparent margin and rounded corners; panels = opaque rectangles {x, y, w, h} in mask pixels,
+-- measured with `magick <mask> -alpha extract -threshold 50% -connected-components 4`
+frame_masks = {
+  piece_s = { w = 686, h = 686, r = 26, panels = { { 8, 8, 670, 670 } } },
+  piece_h = { w = 660, h = 244, r = 26, panels = { { 11, 8, 638, 228 } } },
+  player = { w = 440, h = 684, r = 26, panels = { { 8, 8, 424, 668 } } },
+  main = {
+    w = 686, h = 1395, r = 34,
+    panels = {
+      { 20, 20, 646, 255 },
+      { 20, 295, 313, 255 }, { 353, 295, 313, 255 },
+      { 20, 570, 646, 255 },
+      { 20, 845, 313, 255 }, { 353, 845, 313, 255 },
+      { 20, 1120, 646, 255 },
+    },
+  },
+}
+
+-- invariant: x, y, w, h are the same values passed to ${image -p -s}; masks stretch per axis
+function draw_frame_neon(cr, x, y, w, h, mask, colour)
+  x, y = image_origin + x * image_scale, image_origin + y * image_scale
+  w, h = w * image_scale, h * image_scale
+  local sx, sy = w / mask.w, h / mask.h
+  local rad = mask.r * math.min(sx, sy)
+  local r, g, b = rgb_to_r_g_b(colour, 1)
+  for _, p in ipairs(mask.panels) do
+    rounded_rect(cr, x + p[1] * sx, y + p[2] * sy, p[3] * sx, p[4] * sy, rad)
+  end
+  -- why: one stroke over all panels avoids glow layers of neighbours stacking twice in the gaps
+  neon_tube(cr, r, g, b, 1, 4)
+end
+
+function draw_frames_neon(cr)
+  local c = tonumber('0x' .. cfg.colors.color1)
+  draw_frame_neon(cr, bg_rss_pos_x, bg_rss_pos_y, bg_rss_width, bg_rss_height, frame_masks.piece_s, c)
+  draw_frame_neon(cr, bg_rings_pos_x, bg_rings_pos_y, bg_rings_width, bg_rings_height, frame_masks.piece_s, c)
+  draw_frame_neon(cr, bg_calendar_pos_x, bg_calendar_pos_y, bg_calendar_width, bg_calendar_height,
+    frame_masks.piece_h, c)
+  draw_frame_neon(cr, bg_main_pos_x, bg_main_pos_y, bg_main_width, bg_main_height, frame_masks.main, c)
+  -- invariant: mirrors Mimosa.conf sectionPlayer, which shows the player frame only while Playing or Paused
+  local status = conky_parse('${execi 2 playerctl status}'):match('%a+')
+  if status == 'Playing' or status == 'Paused' then
+    draw_frame_neon(cr, bg_player_pos_x, bg_player_pos_y, bg_player_width, bg_player_height, frame_masks.player, c)
+  end
+end
+
 function draw_ring(cr, cr2, t, pt)
   local w, h = conky_window.width, conky_window.height
 
@@ -204,17 +292,30 @@ function draw_ring(cr, cr2, t, pt)
   cairo_stroke(cr)
 
 
-  -- Draw indicator ring
+  local fr, fg, fb = rgb_to_r_g_b(fgc, fga)
 
-  cairo_arc(cr, xc, yc, ring_r, angle_0, angle_0 + t_arc)
-  cairo_set_source_rgba(cr, rgb_to_r_g_b(fgc, fga))
-  cairo_stroke(cr)
+  if not cfg.neon then
+    cairo_arc(cr, xc, yc, ring_r, angle_0, angle_0 + t_arc)
+    cairo_set_source_rgba(cr, fr, fg, fb, fga)
+    cairo_stroke(cr)
+  -- why: a zero-length arc with round caps would still paint a glowing dot at 0%
+  elseif t_arc > 0 then
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_ROUND)
+    cairo_arc(cr, xc, yc, ring_r, angle_0, angle_0 + t_arc)
+    neon_tube(cr, fr, fg, fb, fga, ring_w)
+    -- hazard: round caps on the closed background ring would overlap and brighten its seam
+    cairo_set_line_cap(cr, CAIRO_LINE_CAP_BUTT)
+  end
 
-  cairo_set_source_rgb(cr2, 1, 1, 1)
   cairo_set_font_size(cr2, pt['icon_size'])
   cairo_select_font_face(cr2, "FiraCode Nerd Font Mono", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL);
   cairo_move_to(cr2, xc - pt['icon_size'] / 3, yc + pt['icon_size'] / 4)
-  cairo_show_text(cr2, pt["icon"])
+  cairo_text_path(cr2, pt["icon"])
+  if cfg.neon then
+    neon_glow(cr2, fr, fg, fb, 1, 1)
+  end
+  cairo_set_source_rgb(cr2, 1, 1, 1)
+  cairo_fill(cr2)
 
   cairo_select_font_face(cr2, "Roboto", CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_BOLD);
   cairo_set_font_size(cr2, 15)
@@ -266,12 +367,16 @@ function conky_ring_stats()
 
 
   if update_num > 5 then
+    if cfg.neon then
+      draw_frames_neon(cr)
+    end
     for i in pairs(settings_table) do
       setup_rings(cr, cr2, settings_table[i])
     end
   end
   cairo_surface_destroy(cs)
   cairo_destroy(cr)
+  cairo_destroy(cr2)
 end
 
 function conky_graph_example()
