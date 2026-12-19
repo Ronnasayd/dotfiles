@@ -1048,3 +1048,20 @@ open-in-obsidian() {
 docker-shell() {
   docker exec -it "$1" "${2:-sh}"
 }
+
+# Delete paths under /tmp or /var/tmp permanently, send everything else to trash: rm <paths>
+# why: trash-cli cannot trash across volumes (/tmp is on /, Trash on /home), so rm in /tmp failed.
+trash-or-rm() {
+  local -a opts tmp keep
+  local arg end=0 rc=0
+  for arg in "$@"; do
+    if (( ! end )) && [[ $arg == -- ]]; then end=1
+    elif (( ! end )) && [[ $arg == -?* ]]; then opts+=("$arg")
+    elif [[ ${arg:a} == (/tmp|/var/tmp)/* ]]; then tmp+=("$arg")
+    else keep+=("$arg"); fi
+  done
+  (( $#tmp + $#keep )) || { trash "$@"; return; }
+  (( $#tmp )) && { command rm "${opts[@]}" -- "${tmp[@]}" || rc=$?; }
+  (( $#keep )) && { trash "${opts[@]}" -- "${keep[@]}" || rc=$?; }
+  return rc
+}
