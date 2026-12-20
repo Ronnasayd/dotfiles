@@ -484,14 +484,6 @@ function conky_icon_voffset(index)
   return string.format("${voffset %d}", voffset)
 end
 
-function conky_downspeed_graph()
-  return string.format("${downspeedgraph %s 15,110 %s %s}", cfg.interface, cfg.colors.color1, cfg.colors.color4)
-end
-
-function conky_upspeed_graph()
-  return string.format("${upspeedgraph %s 15,110 %s %s}", cfg.interface, cfg.colors.color1, cfg.colors.color4)
-end
-
 counter = 0
 function conky_rotate_text(text, limit)
   counter = counter + 1
