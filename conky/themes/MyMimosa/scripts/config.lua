@@ -11,20 +11,20 @@ M.neon = false
 M.colors = {
   default = 'ececec',
   -- Light
-  color1 = 'ff00d4',
-  color2 = 'ff00ff',
-  color3 = 'd400ff',
-  color4 = 'aa00ff',
+  color1 = '00ffbf',
+  color2 = '00ff80',
+  color3 = '00ff40',
+  color4 = '00ff00',
   -- Dark
-  color5 = 'b30095',
-  color6 = 'b300b2',
-  color7 = '9500b3',
-  color8 = '7700b3',
+  color5 = '00b386',
+  color6 = '00b35a',
+  color7 = '00b32d',
+  color8 = '00b300',
   -- Light
-  color9 = 'ff4de1',
-  color10 = 'ff4dff',
-  color11 = 'e14dff',
-  color12 = 'c44dff',
+  color9 = '4dffd2',
+  color10 = '4dffa6',
+  color11 = '4dff79',
+  color12 = '4dff4d',
 }
 
 return M
